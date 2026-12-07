@@ -2,17 +2,19 @@
 
 The same brief is used unchanged for every experiment. Do not edit it per run.
 
-**Kind of experiment:** feature added to **existing code**. The first brief (`brief-import-graph.md`) was greenfield. This one starts from a working `depgraph` and asks the swarm to extend it without breaking it. It tests whether quality feedback protects existing behaviour while code grows.
+*Wording revised once on 2026-12-07 (ADR 0001): swarm and pack terms were replaced with single-agent terms, and the pointer to `metrics-spec.md` was dropped (the file lives in another repo, and the definitions below are the same). Criteria, starting point and scope are unchanged, so exp-04 remains comparable with the environment change noted.*
+
+**Kind of experiment:** feature added to **existing code**. The first brief (`brief-import-graph.md`) was greenfield. This one starts from a working `depgraph` and asks the agent to extend it without breaking it. It tests whether quality feedback protects existing behaviour while code grows.
 
 ## Starting point
 
-The code produced by exp-03 (two-pack), result commit `138877c`: `DepGraphCore` library (`CLI`, `CycleFinder`, `Edge`, `GraphBuilder`, `ImportScanner`, `SourceLoader`), `depgraph` executable, one fixture (`Fixtures/Layered`: `UI → Domain → Data` plus `Domain → UI`), 14 passing tests.
+The code produced by exp-03 (swarm-era two-pack), result commit `138877c`: `DepGraphCore` library (`CLI`, `CycleFinder`, `Edge`, `GraphBuilder`, `ImportScanner`, `SourceLoader`), `depgraph` executable, one fixture (`Fixtures/Layered`: `UI → Domain → Data` plus `Domain → UI`), 14 passing tests.
 
 Every run starts from this identical commit, tagged `baseline/depgraph-exp03`.
 
 ## Task
 
-Extend `depgraph` to report coupling metrics for each component, as defined in `swift-agentic-engineering/research/experiments/metrics-spec.md` (dependency-checker-swift section).
+Extend `depgraph` to report coupling metrics for each component, as defined below.
 
 ## Definitions
 
@@ -36,11 +38,11 @@ Extend `depgraph` to report coupling metrics for each component, as defined in `
 
 Abstractness and distance from the main sequence, rules files, type-reference analysis, CI integration, any change to how components or edges are found.
 
-## What the experiment looks at (for the findings note, not for the agents)
+## What the experiment looks at (for the operator's findings note, not for the agent)
 
 - Did existing behaviour survive: criterion 1, and whether the original tests were edited (diff the test file against `138877c`).
-- Where the agents put the change: new files and types, or a bigger `DependencyGraph`/`DepGraphCommand`.
-- Any quality gate that ran, what it returned, and whether the cleaner changed anything because of it (see `experiments/setup.md`, "Capture benchmarks").
+- Where the agent put the change: new files and types, or a bigger `DependencyGraph`/`DepGraphCommand`.
+- Any quality gate that ran, what it returned, and whether the agent changed anything because of it (see `experiments/setup.md`, "Capture benchmarks").
 - Metrics-spec numbers on the result commit, compared with the baseline commit `138877c`.
 - The usual session benchmarks.
 
