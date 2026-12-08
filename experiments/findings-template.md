@@ -21,6 +21,7 @@ Commands actually run, in order. Anything that needed adapting for Swift.
 | Test count / coverage (if available) | |
 
 Per-session method: see "Capture benchmarks" in `experiments/setup.md`.
+Brief-specific questions, if the brief has any: `swift-agentic-engineering/research/experiments/observe-<brief>.md`.
 
 ## Behavioural checks
 - Failing test committed first:

@@ -16,7 +16,7 @@ One Claude Code agent, one fixed brief, one verification arm per run (ADR 0001, 
 3. Commit the treatment on the experiment branch.
 4. Launch the agent from the repo root with the dedicated config dir and permissions off: `CLAUDE_CONFIG_DIR=$HOME/.claude-exp claude --dangerously-skip-permissions`. One-time login: run it without the flag once and `/login` in a real terminal.
 5. Give the agent the experiment's brief (`experiments/brief-*.md`) unchanged as the first prompt, and nothing else. Do not coach. Record any operator message as a human intervention.
-6. When the agent stops, capture benchmarks (below) before deleting anything, then fill in `experiments/findings-template.md`.
+6. When the agent stops, capture benchmarks (below) before deleting anything. If `swift-agentic-engineering/research/experiments/observe-<brief>.md` exists, inspect the result against it. Then fill in `experiments/findings-template.md`.
 
 **Briefs hold only agent-facing content.** The agent can read the brief file, so what will be scored goes elsewhere: per-brief observation notes live in `swift-agentic-engineering/research/experiments/observe-<brief>.md`, outside the repo the experiment branches are cut from, and are created only when a brief needs them. Shared measures stay in `findings-template.md` and "Capture benchmarks" below.
 
