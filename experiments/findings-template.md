@@ -33,3 +33,10 @@ Swift-specific friction, gate failures, stuck loops.
 
 ## Does this answer the question?
 Did the verification feedback in this arm change what the agent did? Evidence only, no opinion. Compare with the previous arm and, with the environment change noted, with exp-04.
+
+## Dashboard data
+Read by `dashboard/dashgen.py`. Copy this block into the published findings note and fill it in. Use `null` for anything not measured, never `0`. `arm` is `"A"` to `"D"` for single-agent runs, `null` for swarm-era runs.
+
+```dashboard
+{"run": "exp-NN", "date": "YYYY-MM-DD", "brief": "", "environment": "single-agent", "arm": "A", "outcome": "", "criteria_met": null, "criteria_total": null, "tests": null, "cost_result_usd": null, "cost_all_usd": null, "agent_min": null, "gates_ran": null}
+```
