@@ -1,6 +1,7 @@
-.DS_Store
 .build/
 .swiftpm/
+tmp/
+.DS_Store
 
 # SwarmForge generated state
 .swarmforge/
