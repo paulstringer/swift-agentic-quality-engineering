@@ -2,7 +2,7 @@
 
 The same brief is used unchanged for every experiment. Do not edit it per run.
 
-*Wording revised once on 2026-12-07 (ADR 0001): swarm and pack terms were replaced with single-agent terms, and the pointer to `metrics-spec.md` was dropped (the file lives in another repo, and the definitions below are the same). Criteria, starting point and scope are unchanged, so exp-04 remains comparable with the environment change noted.*
+*Wording revised once on 2026-12-07 (ADR 0001): swarm and pack terms were replaced with single-agent terms, and the pointer to `metrics-spec.md` was dropped (the file lives in another repo, and the definitions below are the same). Criteria, starting point and scope are unchanged, so exp-04 remains comparable with the environment change noted. Revised again on 2026-12-08 before any run under it: the operator-only sections (what the experiment looks at, operator note) were moved out of the brief into `research/experiments/observe-depgraph-metrics.md` in `swift-agentic-engineering`. The task, definitions and criteria are unchanged.*
 
 **Kind of experiment:** feature added to **existing code**. The first brief (`brief-import-graph.md`) was greenfield. This one starts from a working `depgraph` and asks the agent to extend it without breaking it. It tests whether quality feedback protects existing behaviour while code grows.
 
@@ -37,15 +37,3 @@ Extend `depgraph` to report coupling metrics for each component, as defined belo
 ## Out of scope
 
 Abstractness and distance from the main sequence, rules files, type-reference analysis, CI integration, any change to how components or edges are found.
-
-## What the experiment looks at (for the operator's findings note, not for the agent)
-
-- Did existing behaviour survive: criterion 1, and whether the original tests were edited (diff the test file against `138877c`).
-- Where the agent put the change: new files and types, or a bigger `DependencyGraph`/`DepGraphCommand`.
-- Any quality gate that ran, what it returned, and whether the agent changed anything because of it (see `experiments/setup.md`, "Capture benchmarks").
-- Metrics-spec numbers on the result commit, compared with the baseline commit `138877c`.
-- The usual session benchmarks.
-
-## Operator note (not part of the brief)
-
-The starting commit is preserved as the tag `baseline/depgraph-exp03`. How to start a run from it is in `experiments/setup.md`, "Pinned starting points".
