@@ -34,6 +34,10 @@ To start from a pinned baseline, after cutting the branch (step 1), copy only th
 
 Tags are local. If the repo is cloned elsewhere, push the tag first (`git push origin baseline/depgraph-exp03`) or the baseline is lost with this machine.
 
+## Tool builds go in a named folder
+
+When a brief builds a tool that may be promoted, the brief tells the agent to build it inside one named top-level folder (the tool's `swift-ub-mode` folder, e.g. `crapper/`), self-contained, so `scripts/promote.py --path <folder>` works without restructuring. Brief-writing rule only; the arm's treatment is unaffected.
+
 ## Capture benchmarks at the end of every run
 
 Write the numbers into the findings note (Measurements section). Use the format of `swift-agentic-engineering/research/findings/benchmarks-first-runs.md`.
